@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio de Lucie Rault, étudiante ingénieure à l'ISEN Brest, intéressée par la biologie, la santé et les technologies.">
+<title>Lucie Rault — Portfolio</title>
+<style>
+:root{
+ --navy:#10263d;--blue:#27617d;--cyan:#83c6d3;--ink:#203347;
+ --muted:#66788a;--paper:#f4f7f9;--white:#fff;--line:#dce5eb;
+ --shadow:0 18px 50px rgba(16,38,61,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--navy)}
+.brand span{color:var(--blue)}
+nav{display:flex;gap:24px;align-items:center;font-size:14px;color:#536679}
+nav a:hover{color:var(--blue)}
+.hero{background:var(--navy);color:white;position:relative;overflow:hidden;padding:90px 0 84px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(131,198,211,.22);border-radius:50%;width:520px;height:520px;right:-110px;top:-250px}
+.hero:after{width:360px;height:360px;right:80px;top:-170px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:55px;align-items:center;position:relative;z-index:1}
+.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.05;letter-spacing:-.04em;margin:15px 0}
+.hero p{color:#d2dee7;max-width:650px;font-size:18px}
+.hero .lead{font-size:21px;color:white;font-weight:600}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:8px;font-weight:700;font-size:14px;transition:.2s}
+.btn-primary{background:var(--cyan);color:var(--navy)}
+.btn-primary:hover{transform:translateY(-2px);background:#a3d8e1}
+.btn-outline{border:1px solid #71879a;color:white}
+.btn-outline:hover{background:#ffffff12}
+.hero-art{min-height:290px;display:grid;place-items:center}
+.orbit{width:260px;height:260px;border:1px solid #47728a;border-radius:50%;position:relative;display:grid;place-items:center}
+.orbit:before{content:"";position:absolute;width:190px;height:190px;border:1px dashed #6ba5b6;border-radius:50%}
+.orbit:after{content:"";position:absolute;width:12px;height:12px;background:var(--cyan);border-radius:50%;top:23px;right:43px;box-shadow:0 0 25px var(--cyan)}
+.orbit-core{width:112px;height:112px;border-radius:28px;background:linear-gradient(145deg,#2c718e,#163b58);display:grid;place-items:center;box-shadow:0 15px 40px #071725}
+.orbit-core svg{width:65px;height:65px}
+.float-tag{position:absolute;background:#fff;color:var(--navy);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}
+.tag-one{top:35px;left:-15px}.tag-two{bottom:38px;right:-18px}
+.quickfacts{background:white;border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}
+.fact{padding:4px 25px;border-right:1px solid var(--line)}
+.fact:last-child{border:0}
+.fact strong{display:block;color:var(--navy);font-size:15px}
+.fact span{font-size:13px;color:var(--muted)}
+section{padding:82px 0}
+.section-head{max-width:680px;margin-bottom:32px}
+.kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy);margin:8px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:27px;box-shadow:0 8px 28px rgba(16,38,61,.035)}
+.panel h3{margin:0 0 10px;color:var(--navy);font-size:19px}
+.panel p{margin:0;color:var(--muted)}
+.quote{background:#e8f1f5;border-left:4px solid var(--blue);padding:18px 20px;border-radius:0 10px 10px 0;color:#31536a;margin-top:20px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}
+.skill-icon{width:42px;height:42px;border-radius:12px;background:#e8f2f5;color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:15px}
+.skill-card h3{font-size:17px;color:var(--navy);margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{background:#f0f4f6;color:#4b6173;padding:5px 10px;border-radius:20px;font-size:12px}
+.timeline{position:relative;margin-left:9px;padding-left:28px;border-left:2px solid #c9dbe3}
+.event{position:relative;padding:0 0 28px 8px}
+.event:last-child{padding-bottom:0}
+.event:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--blue);left:-36px;top:6px;border:4px solid var(--paper)}
+.event .date{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+.event h3{margin:3px 0;color:var(--navy);font-size:18px}
+.event p{margin:0;color:var(--muted)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.project{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.project-top{height:165px;background:linear-gradient(135deg,#10263d,#27617d);display:flex;align-items:center;justify-content:center;color:white;position:relative;overflow:hidden}
+.project-top:before,.project-top:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:230px;height:230px}
+.project-top:after{width:155px;height:155px}
+.project-symbol{font-size:46px;z-index:1}
+.project-body{padding:25px}
+.project-number{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.15em}
+.project h3{color:var(--navy);margin:5px 0 10px;font-size:20px}
+.project p{color:var(--muted);margin:0 0 16px}
+.project small{color:#738698}
+.engagement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.engagement{background:white;border:1px solid var(--line);border-radius:14px;padding:23px}
+.engagement .emoji{font-size:25px}
+.engagement h3{color:var(--navy);font-size:17px;margin:9px 0 5px}
+.engagement p{color:var(--muted);font-size:14px;margin:0}
+.cv-box{background:var(--navy);border-radius:18px;padding:38px;color:white;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.cv-box h2{color:white;margin:0 0 8px}
+.cv-box p{color:#d2dee7;margin:0;max-width:600px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-item{background:white;border:1px solid var(--line);padding:20px;border-radius:12px}
+.contact-item span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.contact-item strong{color:var(--navy);overflow-wrap:anywhere}
+footer{background:#0b1c2c;color:#b8c8d4;text-align:center;padding:27px;font-size:13px}
+footer strong{color:white}
+@media(max-width:760px){
+ nav{gap:10px;overflow:auto;white-space:nowrap;font-size:12px}
+ .hero{padding:65px 0}.hero-grid,.about-grid,.projects{grid-template-columns:1fr}
+ .hero-art{min-height:220px}.orbit{width:210px;height:210px}.facts{grid-template-columns:1fr;gap:12px}
+ .fact{border:0;border-bottom:1px solid var(--line);padding:8px 0 13px}
+ .skills,.engagement-grid{grid-template-columns:1fr 1fr}
+ .cv-box{display:block}.cv-box .btn{margin-top:20px}
+}
+@media(max-width:460px){.skills,.engagement-grid,.contact-grid{grid-template-columns:1fr}.container{width:min(100% - 30px,1120px)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#accueil">LR<span>.</span></a>
+  <nav aria-label="Navigation principale">
+   <a href="#apropos">À propos</a><a href="#formation">Formation</a><a href="#experiences">Expériences</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#engagements">Engagements</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Portfolio · Étudiante ingénieure</div>
+   <h1>Lucie<br>Rault<span style="color:var(--cyan)">.</span></h1>
+   <p class="lead">Biologie, santé &amp; nouvelles technologies.</p>
+   <p>Étudiante en cycle ingénieur à l'ISEN Brest, dans le parcours Biologie, Santé, Sciences et Technologies, je m'intéresse aux liens entre les sciences du vivant, l'informatique et les technologies médicales. J'aime apprendre, explorer et transformer des idées en projets concrets.</p>
+   <div class="actions">
+    <a class="btn btn-primary" href="#projets">Découvrir mes projets ↓</a>
+    <a class="btn btn-outline" href="#contact">Me contacter</a>
+   </div>
+  </div>
+  <div class="hero-art" aria-label="Illustration abstraite évoquant les sciences et les technologies">
+   <div class="orbit">
+    <div class="orbit-core">
+     <svg viewBox="0 0 100 100" fill="none" stroke="#d7f4f6" stroke-width="2.5">
+      <path d="M50 12v76M12 50h76M23 23l54 54M77 23L23 77"/>
+      <circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="7" fill="#83c6d3"/>
+      <circle cx="50" cy="12" r="5" fill="#83c6d3"/><circle cx="88" cy="50" r="5" fill="#83c6d3"/>
+     </svg>
+    </div>
+    <span class="float-tag tag-one">SCIENCES</span><span class="float-tag tag-two">TECHNOLOGIES</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="quickfacts">
+ <div class="container facts">
+  <div class="fact"><strong>En recherche de stage</strong><span>Stage technicien de 4 mois à l'étranger</span></div>
+  <div class="fact"><strong>Domaines visés</strong><span>Biologie, santé, données &amp; technologies</span></div>
+  <div class="fact"><strong>Langues</strong><span>Anglais (TOEIC B2) · Espagnol (bases)</span></div>
+ </div>
+</div>
+
+<section id="apropos">
+ <div class="container">
+  <div class="section-head"><div class="kicker">01 — Présentation</div><h2>À propos de moi</h2><p>Un parcours généraliste, avec un intérêt particulier pour les applications des technologies dans le domaine de la santé.</p></div>
+  <div class="about-grid">
+   <div class="panel"><h3>Mon parcours</h3><p>Je suis étudiante en cycle ingénieur à l'ISEN Brest (2023–2028), dans le parcours Biologie, Santé, Sciences et Technologies. Cette formation pluridisciplinaire me permet de développer des connaissances en sciences du vivant et en santé, tout en acquérant des compétences en informatique, programmation, traitement des données et technologies numériques. Elle m'amène à travailler sur des problématiques variées, de l'analyse de signaux cérébraux à la visualisation de données liées à la mobilité électrique.</p></div>
+   <div class="panel"><h3>Ce qui m'intéresse</h3><p>Je suis particulièrement attirée par les projets qui associent sciences du vivant et numérique : neurosciences, traitement du signal, analyse de données, intelligence artificielle et technologies médicales. Mes projets académiques me permettent d'explorer ces domaines de façon concrète, en mobilisant à la fois une démarche scientifique et des outils informatiques.</p><div class="quote">Mon objectif : continuer à développer mes compétences et contribuer, à terme, à des projets technologiques utiles au secteur de la santé et du biomédical.</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="formation" style="background:#eaf0f4">
+ <div class="container">
+  <div class="section-head"><div class="kicker">02 — Parcours</div><h2>Formation</h2><p>Mon parcours scolaire et les formations qui ont contribué à construire mon profil scientifique et technique.</p></div>
+  <div class="panel">
+   <div class="timeline">
+    <div class="event"><div class="date">SEPTEMBRE 2023 — 2028</div><h3>ISEN Brest · Cycle ingénieur</h3><p>Formation d'ingénieure généraliste, spécialité Biologie, Santé, Sciences et Technologies (BSST). Ce parcours pluridisciplinaire associe sciences du vivant, santé, informatique et technologies, et me permet de développer des compétences scientifiques et techniques complémentaires.</p></div>
+    <div class="event"><div class="date">SEPTEMBRE 2020 — JUIN 2023</div><h3>Baccalauréat · Lycée Jeanne d'Arc, Pontivy</h3><p>Spécialités Physique-Chimie et Sciences de la Vie et de la Terre (SVT). Options mathématiques et section européenne anglaise.</p></div>
+    <div class="event"><div class="date">FORMATION COMPLÉMENTAIRE</div><h3>Brevet d'Initiation Aéronautique (BIA)</h3><p>Formation complémentaire consacrée à la découverte du domaine aéronautique et de ses principaux enjeux scientifiques et techniques.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="experiences">
+ <div class="container">
+  <div class="section-head"><div class="kicker">03 — Expériences</div><h2>Expériences professionnelles &amp; engagements</h2><p>Des expériences dans des environnements variés, qui m'ont permis de découvrir différents secteurs d'activité et de développer mon expérience du monde professionnel.</p></div>
+  <div class="panel">
+   <div class="timeline">
+    <div class="event"><div class="date">JUIN — JUILLET 2025</div><h3>Opératrice de production · Salaisons Celtiques, Pontivy</h3><p>Travail à la chaîne au service conditionnement frais. Cette expérience en milieu industriel m'a permis de découvrir le fonctionnement d'un site de production et ses exigences de rigueur.</p></div>
+    <div class="event"><div class="date">OCTOBRE 2024 — MAI 2026</div><h3>Engagement scolaire · ISEN Brest</h3><p>Organisation d'événements caritatifs au sein de l'école pour financer un projet humanitaire en Inde, ainsi que l'organisation de plusieurs collectes de don du sang.</p></div>
+    <div class="event"><div class="date">JUILLET 2024</div><h3>Bénévole · Emmaüs, Pontivy</h3><p>Mise en place du magasin, récupération de dons chez les particuliers, accueil et conseils clients au sein d'une structure fondée sur la solidarité et l'engagement.</p></div>
+    <div class="event"><div class="date">JUILLET — AOÛT 2023</div><h3>Serveuse · Le Globe traiteur, Pontivy-Locminé</h3><p>Mise en place du lieu de réception, accueil des invités, service à table et plonge lors de prestations événementielles.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="competences">
+ <div class="container">
+  <div class="section-head"><div class="kicker">04 — Savoir-faire</div><h2>Mes compétences</h2><p>Des connaissances scientifiques, techniques et linguistiques développées pendant ma formation et mes projets.</p></div>
+  <div class="skills">
+   <div class="skill-card"><div class="skill-icon">⌘</div><h3>Programmation &amp; Outils</h3><div class="pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">C</span><span class="pill">R</span><span class="pill">Linux</span><span class="pill">Pack Office</span></div></div>
+   <div class="skill-card"><div class="skill-icon">◈</div><h3>Informatique &amp; données</h3><div class="pills"><span class="pill">Développement web</span><span class="pill">Big Data</span><span class="pill">Traitement de données</span><span class="pill">Machine Learning</span><span class="pill">Bases de données</span><span class="pill">Cartographie dynamique</span></div></div>
+   <div class="skill-card"><div class="skill-icon">✳</div><h3>Sciences &amp; santé</h3><div class="pills"><span class="pill">Biochimie</span><span class="pill">Biologie cellulaire</span><span class="pill">Physiologie</span><span class="pill">Génétique</span><span class="pill">Neurosciences</span><span class="pill">EEG</span><span class="pill">Traitement du signal</span></div></div>
+   <div class="skill-card"><div class="skill-icon">🌍</div><h3>Langues</h3><div class="pills"><span class="pill">Anglais — TOEIC B2</span><span class="pill">Espagnol — Bases</span></div></div>
+   <div class="skill-card"><div class="skill-icon">◎</div><h3>Organisation</h3><div class="pills"><span class="pill">Rigueur</span><span class="pill">Gestion de projet</span><span class="pill">Autonomie</span></div></div>
+   <div class="skill-card"><div class="skill-icon">＋</div><h3>Travail collectif</h3><div class="pills"><span class="pill">Esprit d'équipe</span><span class="pill">Communication</span><span class="pill">Engagement</span><span class="pill">Adaptabilité</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="projets" style="background:#eaf0f4">
+ <div class="container">
+  <div class="section-head"><div class="kicker">05 — Réalisations</div><h2>Projets académiques</h2><p>Quelques exemples de sujets explorés pendant ma formation. Ces projets m'ont permis de mettre en pratique mes connaissances et de découvrir de nouvelles applications du numérique.</p></div>
+  <div class="projects">
+   <article class="project">
+    <div class="project-top"><div class="project-symbol">⌁</div></div>
+    <div class="project-body"><div class="project-number">PROJET 01 · BIG DATA, IA &amp; WEB · JUIN 2026</div><h3>Analyse des infrastructures de recharge pour véhicules électriques</h3><p>Projet pluridisciplinaire réalisé en trinôme dans le cadre de ma troisième année à l'ISEN Brest. L'objectif est de concevoir une plateforme web d'analyse et de visualisation des données nationales des infrastructures de recharge pour véhicules électriques (IRVE).</p><p><strong>Big Data :</strong> traitement, nettoyage, analyse statistique et visualisation des données.</p><p><strong>Intelligence artificielle :</strong> utilisation d'algorithmes de Machine Learning en Python et R pour le clustering et la classification.</p><p><strong>Développement web :</strong> conception d'une plateforme interactive intégrant une base de données et une cartographie dynamique.</p><small>Compétences mobilisées : analyse de données · Machine Learning · développement web · travail en équipe</small></div>
+   </article>
+   <article class="project">
+    <div class="project-top"><div class="project-symbol">⌘</div></div>
+    <div class="project-body"><div class="project-number">PROJET 02 · NEUROSCIENCES · JUIN 2026</div><h3>Étude des ondes cérébrales lors de la reconnaissance des visages</h3><p>Projet expérimental visant à étudier la modulation des activités cérébrales (ondes thêta, alpha et bêta) lors de la reconnaissance de visages, en comparant la mémoire épisodique et la mémoire sémantique.</p><p><strong>Expérimentation :</strong> participation à la conception du protocole et à la réalisation des expériences, en tant qu'expérimentatrice et participante.</p><p><strong>Traitement du signal :</strong> préparation et nettoyage des données EEG, extraction des époques et traitement des artefacts.</p><p><strong>Analyse statistique :</strong> exploitation des données sous R et réalisation de tests statistiques. Rédaction d'un rapport et préparation d'une présentation orale.</p><small>Compétences mobilisées : neurosciences · EEG · traitement du signal · statistiques sous R · communication scientifique</small></div>
+   </article>
+  </div>
+  <p style="font-size:13px;color:#66788a;margin-top:15px">Ces projets sont menés dans le cadre de ma formation à l’ISEN Brest. </p>
+ </div>
+</section>
+
+<section id="engagements">
+ <div class="container">
+  <div class="section-head"><div class="kicker">06 — Au-delà des études</div><h2>Engagements &amp; centres d'intérêt</h2><p>Des activités qui enrichissent mon parcours et me permettent de m'investir dans différents environnements.</p></div>
+  <div class="engagement-grid">
+   <div class="engagement"><div class="emoji">🎓</div><h3>Ambassadrice de l'ISEN</h3><p>Représenter mon école, partager mon expérience et échanger avec les personnes intéressées par ses formations.</p></div>
+   <div class="engagement"><div class="emoji">🤝</div><h3>Vie associative</h3><p>Participation à une association près de chez moi ainsi que dans les activités de l'école.</p></div>
+   <div class="engagement"><div class="emoji">🎵</div><h3>Musique</h3><p>Un centre d'intérêt personnel qui nourrit ma curiosité et ma créativité.</p></div>
+   <div class="engagement"><div class="emoji">🐎</div><h3>Équitation</h3><p>Une activité qui demande régularité, attention et investissement.</p></div>
+   <div class="engagement"><div class="emoji">✈</div><h3>Brevet d'Initiation Aéronautique</h3><p>Une découverte du domaine aéronautique et une ouverture vers un nouvel univers technique.</p></div>
+   <div class="engagement"><div class="emoji">🌱</div><h3>Curiosité &amp; découverte</h3><p>J'aime apprendre, découvrir de nouveaux domaines et m'investir dans des expériences variées.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" style="background:#eaf0f4">
+ <div class="container">
+  <div class="section-head"><div class="kicker">07 — Échangeons</div><h2>Me contacter</h2><p>Pour échanger autour de mon parcours, de mes projets ou d'une opportunité professionnelle.</p></div>
+  <div class="contact-grid">
+   <div class="contact-item"><span>E-mail</span><strong><a href="mailto:lucie.rault56@gmail.com">lucie.rault56@gmail.com</a></strong></div>
+   <div class="contact-item"><span>LinkedIn</span><strong><a href="https://www.linkedin.com/in/lucie-rault-468224349/" target="_blank" rel="noopener">linkedin.com/in/lucie-rault-468224349 ↗</a></strong></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><strong>Lucie Rault</strong> · Portfolio personnel · ISEN Brest</footer>
+</body>
+</html>
+```[cite: 8]
